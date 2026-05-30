@@ -1,0 +1,44 @@
+{
+  "name": "doubao-video-mac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "豆包视频提取 Mac 桌面程序",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --mac dir",
+    "dist": "electron-builder --mac dmg"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.genqiao.doubaovideo",
+    "productName": "豆包视频提取器",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg",
+        "dir"
+      ]
+    },
+    "dmg": {
+      "title": "豆包视频提取器"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

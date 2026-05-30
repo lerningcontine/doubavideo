@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>豆包视频提取器</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div>
+          <div class="brand-kicker">DOUBAO VIDEO APP</div>
+          <h1>豆包视频提取器</h1>
+          <p>粘贴豆包分享链接，提取视频地址，支持预览、复制和下载。</p>
+        </div>
+        <span class="state-pill">Mac 桌面程序</span>
+      </header>
+
+      <section class="layout">
+        <section class="card input-card">
+          <div class="card-head">
+            <div>
+              <h2>输入链接</h2>
+              <p>仅支持豆包 video-sharing 分享链接</p>
+            </div>
+            <button id="exampleBtn" class="mini-btn" type="button">示例</button>
+          </div>
+
+          <label class="form-field">
+            <span>豆包分享链接</span>
+            <textarea id="urlInput" placeholder="https://www.doubao.com/video-sharing?..."></textarea>
+          </label>
+
+          <div class="button-row">
+            <button id="pasteBtn" class="soft-btn" type="button">粘贴</button>
+            <button id="clearBtn" class="soft-btn" type="button">清空</button>
+            <button id="parseBtn" class="main-btn" type="button">提取视频</button>
+          </div>
+
+          <div id="alert" class="alert" hidden></div>
+        </section>
+
+        <section class="card result-card">
+          <div id="emptyView" class="empty">
+            <div class="file-mark">MP4</div>
+            <h2>等待解析</h2>
+            <p>解析成功后会在这里展示视频预览和下载操作。</p>
+          </div>
+
+          <div id="resultView" class="result" hidden>
+            <div class="card-head">
+              <div>
+                <h2>解析结果</h2>
+                <p id="resultMeta">已获取可播放视频</p>
+              </div>
+              <span id="quality" class="quality">MP4</span>
+            </div>
+
+            <div class="video-box">
+              <video id="videoPlayer" controls playsinline></video>
+            </div>
+
+            <div class="meta-grid">
+              <div class="meta-item">
+                <span>作者</span>
+                <strong id="author">未命名</strong>
+              </div>
+              <div class="meta-item">
+                <span>尺寸</span>
+                <strong id="resolution">-</strong>
+              </div>
+            </div>
+
+            <div id="promptBox" class="prompt-box" hidden>
+              <span>提示词</span>
+              <p id="promptText"></p>
+            </div>
+
+            <div class="button-row result-buttons">
+              <button id="copyBtn" class="soft-btn" type="button">复制地址</button>
+              <button id="downloadBtn" class="dark-btn" type="button">下载视频</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        请仅处理你有权保存或使用的内容。源链接如果只提供 720p，本程序无法生成真正 4K 原片。
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
